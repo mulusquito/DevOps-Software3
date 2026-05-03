@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Mi vuelo — FlyTrack</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}"/>
+</head>
+<body class="dashboard-body">
+<div class="dash-bg" aria-hidden="true"></div>
+
+<header class="dash-header">
+    <h1>FlyTrack — AeroPuerto Smart</h1>
+    <div class="dash-user">
+        Hola, <strong th:text="${nombrePasajero}">Pasajero</strong>
+    </div>
+    <div class="dash-actions">
+        <a th:href="@{/configuraciones}" class="dash-link-config" title="Configuraciones" aria-label="Abrir configuraciones">
+            <span class="dash-icon-settings" aria-hidden="true">&#9881;</span>
+            Configuraciones
+        </a>
+        <form th:action="@{/logout}" method="post" style="display:inline"
+              onsubmit="return confirm('¿Seguro que desea cerrar sesión?');">
+            <input type="hidden" th:if="${csrfToken != null}" th:name="${csrfToken.parameterName}" th:value="${csrfToken.token}"/>
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </div>
+</header>
+
+<section class="dash-intro">
+    <div class="info-banner">
+        Aquí tiene <strong>todo lo esencial</strong> de su vuelo: itinerario, avisos de cambios,
+        puerta de embarque y registro de incidencias con equipaje. Use los cuatro módulos siguientes.
+    </div>
+</section>
+
+<main class="dash-grid">
+    <section class="dash-card" id="sec-itinerario" aria-labelledby="titulo-itinerario">
+        <h2 id="titulo-itinerario">1. Consultar itinerarios</h2>
+        <label for="input-itinerario">Número de vuelo</label>
+        <input id="input-itinerario" type="text" placeholder="Ej: AV123" autocomplete="off"/>
+        <button type="button" id="btn-itinerario">Consultar itinerario</button>
+        <div class="dash-result result" id="out-itinerario" role="status"></div>
+        <p class="dash-hint">Ejemplos: AV123, AV456, AV789, AV999, AV555</p>
+    </section>
+
+    <section class="dash-card" id="sec-notif" aria-labelledby="titulo-notif">
+        <h2 id="titulo-notif">2. Notificaciones sobre cambios de vuelo</h2>
+        <label for="input-notif">Número de vuelo</label>
+        <input id="input-notif" type="text" placeholder="Ej: AV123" autocomplete="off"/>
+        <button type="button" id="btn-notif">Recibir notificación</button>
+        <div class="dash-result result" id="out-notif" role="status"></div>
+    </section>
+
+    <section class="dash-card" id="sec-puerta" aria-labelledby="titulo-puerta">
+        <h2 id="titulo-puerta">3. Conocer la puerta de embarque</h2>
+        <label for="input-puerta">Número de vuelo</label>
+        <input id="input-puerta" type="text" placeholder="Ej: AV789" autocomplete="off"/>
+        <button type="button" id="btn-puerta">Consultar puerta</button>
+        <div class="dash-result result" id="out-puerta" role="status"></div>
+    </section>
+
+    <section class="dash-card" id="sec-equipaje" aria-labelledby="titulo-equipaje">
+        <h2 id="titulo-equipaje">4. Reportar inconvenientes con equipaje</h2>
+        <label for="input-rep-vuelo">Número de vuelo</label>
+        <input id="input-rep-vuelo" type="text" placeholder="Ej: AV456" autocomplete="off"/>
+        <label for="input-rep-equipaje">Número de equipaje (etiqueta registrada en el vuelo)</label>
+        <input id="input-rep-equipaje" type="text" placeholder="Ej: EQ-7788 en AV123" autocomplete="off"/>
+        <label for="input-rep-desc">Descripción del problema</label>
+        <textarea id="input-rep-desc" rows="3" placeholder="Describa el inconveniente"></textarea>
+        <button type="button" id="btn-reporte">Reportar inconveniente</button>
+        <div class="dash-result result" id="out-reporte" role="status"></div>
+        <p class="dash-hint">Etiquetas de ejemplo: AV123 → EQ-7788 o EQ-8899; AV456 → EQ-45601; etc.</p>
+    </section>
+</main>
+
+<footer class="dash-footer">
+    <small>
+        <a th:href="@{/swagger-ui/index.html}">Documentación API</a>
+        ·
+        <a th:href="@{/actuator/health}">Estado del servicio</a>
+    </small>
+</footer>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

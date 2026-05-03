@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>FlyTrack — AeroPuerto Smart</title>
+    <link rel="stylesheet" th:href="@{/css/welcome.css}"/>
+</head>
+<body class="welcome-body">
+<div class="sky-scene" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+    <span class="plane plane-1" aria-hidden="true">✈</span>
+    <span class="plane plane-2" aria-hidden="true">✈</span>
+    <span class="plane plane-3" aria-hidden="true">✈</span>
+</div>
+
+<main class="welcome-wrap">
+    <p class="welcome-brand">AeroPuerto Smart</p>
+    <h1 class="welcome-title">Bienvenido</h1>
+    <p class="welcome-sub">Aeropuerto regional</p>
+    <p class="welcome-quote">«FlyTrack» — tu vuelo, en un solo lugar</p>
+
+    <div class="welcome-actions">
+        <a class="btn-cta btn-primary-light" th:href="@{/dashboard}">Entrar al panel</a>
+        <a class="btn-cta btn-outline-light" th:href="@{/registro}">Registro</a>
+    </div>
+
+    <p class="welcome-foot">
+        ¿Ya tienes cuenta?
+        <a th:href="@{/login}">Iniciar sesión</a>
+        ·
+        <a th:href="@{/swagger-ui/index.html}">API</a>
+    </p>
+</main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Configuraciones — FlyTrack</title>
+    <link rel="stylesheet" th:href="@{/css/welcome.css}"/>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"/>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}"/>
+</head>
+<body class="welcome-body">
+<th:block th:replace="~{fragments/cielo :: escena}"/>
+<div class="auth-shell auth-shell-wide">
+    <div class="auth-card">
+        <p class="auth-brand">AeroPuerto Smart · FlyTrack</p>
+        <h1 class="config-title-with-icon"><span class="dash-icon-settings" aria-hidden="true">&#9881;</span> Configuraciones</h1>
+        <p class="lead">Edite su perfil. El correo con el que inició sesión no se puede cambiar aquí.</p>
+
+        <div class="alert-ok" th:if="${perfilGuardado}">
+            Cambios guardados correctamente.
+        </div>
+
+        <form th:action="@{/configuraciones}" th:object="${perfil}" method="post">
+            <input type="hidden" th:if="${csrfToken != null}" th:name="${csrfToken.parameterName}" th:value="${csrfToken.token}"/>
+
+            <div class="alert-error" th:if="${#fields.hasGlobalErrors()}">
+                <div th:each="err : ${#fields.globalErrors()}" th:text="${err}">Error</div>
+            </div>
+
+            <h2 class="config-section-title">Datos personales</h2>
+            <div class="form-grid">
+                <div class="field field-full">
+                    <label for="nombreCompleto">Nombre completo</label>
+                    <input id="nombreCompleto" th:field="*{nombreCompleto}" type="text" autocomplete="name"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('nombreCompleto')}" th:errors="*{nombreCompleto}"></div>
+                </div>
+                <div class="field">
+                    <label for="documentoIdentidad">Cédula o documento</label>
+                    <input id="documentoIdentidad" th:field="*{documentoIdentidad}" type="text" autocomplete="off"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('documentoIdentidad')}" th:errors="*{documentoIdentidad}"></div>
+                </div>
+                <div class="field">
+                    <label for="telefono">Teléfono</label>
+                    <input id="telefono" th:field="*{telefono}" type="tel" autocomplete="tel"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></div>
+                </div>
+                <div class="field">
+                    <label for="nacionalidad">Nacionalidad <span class="optional">(opcional)</span></label>
+                    <input id="nacionalidad" th:field="*{nacionalidad}" type="text"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('nacionalidad')}" th:errors="*{nacionalidad}"></div>
+                </div>
+                <div class="field">
+                    <label for="ciudadResidencia">Ciudad de residencia <span class="optional">(opcional)</span></label>
+                    <input id="ciudadResidencia" th:field="*{ciudadResidencia}" type="text"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('ciudadResidencia')}" th:errors="*{ciudadResidencia}"></div>
+                </div>
+            </div>
+
+            <h2 class="config-section-title">Seguridad</h2>
+            <p class="config-hint">Deje en blanco las tres contraseñas si no desea cambiarla.</p>
+            <div class="form-grid">
+                <div class="field field-full">
+                    <label for="passwordActual">Contraseña actual</label>
+                    <input id="passwordActual" th:field="*{passwordActual}" type="password" autocomplete="current-password"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('passwordActual')}" th:errors="*{passwordActual}"></div>
+                </div>
+                <div class="field">
+                    <label for="nuevaPassword">Nueva contraseña</label>
+                    <input id="nuevaPassword" th:field="*{nuevaPassword}" type="password" autocomplete="new-password"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('nuevaPassword')}" th:errors="*{nuevaPassword}"></div>
+                </div>
+                <div class="field">
+                    <label for="confirmarNuevaPassword">Confirmar nueva contraseña</label>
+                    <input id="confirmarNuevaPassword" th:field="*{confirmarNuevaPassword}" type="password" autocomplete="new-password"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('confirmarNuevaPassword')}" th:errors="*{confirmarNuevaPassword}"></div>
+                </div>
+            </div>
+
+            <button class="btn-submit" type="submit">Guardar cambios</button>
+        </form>
+
+        <div class="auth-links">
+            <a th:href="@{/dashboard}">Volver al panel</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

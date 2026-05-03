@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Registro — FlyTrack</title>
+    <link rel="stylesheet" th:href="@{/css/welcome.css}"/>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"/>
+</head>
+<body class="welcome-body">
+<th:block th:replace="~{fragments/cielo :: escena}"/>
+<div class="auth-shell auth-shell-wide">
+    <div class="auth-card">
+        <p class="auth-brand">AeroPuerto Smart · FlyTrack</p>
+        <h1>Registro de pasajero</h1>
+        <p class="lead">Complete sus datos básicos para acceder al panel con itinerario, avisos, puerta y equipaje. Los campos marcados con asterisco (<span class="req">*</span>) son obligatorios.</p>
+
+        <form th:action="@{/registro}" th:object="${registro}" method="post">
+            <input type="hidden" th:if="${csrfToken != null}" th:name="${csrfToken.parameterName}" th:value="${csrfToken.token}"/>
+
+            <div class="alert-error" th:if="${#fields.hasGlobalErrors()}">
+                <div th:each="err : ${#fields.globalErrors()}" th:text="${err}">Error</div>
+            </div>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="nombreCompleto">Nombre completo <span class="req" aria-hidden="true">*</span></label>
+                    <input id="nombreCompleto" th:field="*{nombreCompleto}" type="text" autocomplete="name" required placeholder="Como figura en su documento"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('nombreCompleto')}" th:errors="*{nombreCompleto}"></div>
+                </div>
+                <div class="field">
+                    <label for="documentoIdentidad">Cédula o documento de identidad <span class="req" aria-hidden="true">*</span></label>
+                    <input id="documentoIdentidad" th:field="*{documentoIdentidad}" type="text" autocomplete="off" required placeholder="Ej: V-12345678"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('documentoIdentidad')}" th:errors="*{documentoIdentidad}"></div>
+                </div>
+                <div class="field">
+                    <label for="email">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
+                    <input id="email" th:field="*{email}" type="email" autocomplete="email" required placeholder="nombre@correo.com"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </div>
+                <div class="field">
+                    <label for="telefono">Teléfono de contacto <span class="req" aria-hidden="true">*</span></label>
+                    <input id="telefono" th:field="*{telefono}" type="tel" autocomplete="tel" required placeholder="Ej: +58 412-0000000"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></div>
+                </div>
+                <div class="field">
+                    <label for="nacionalidad">Nacionalidad <span class="optional">(opcional)</span></label>
+                    <input id="nacionalidad" th:field="*{nacionalidad}" type="text" autocomplete="country-name" placeholder="Ej: Venezolana"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('nacionalidad')}" th:errors="*{nacionalidad}"></div>
+                </div>
+                <div class="field">
+                    <label for="ciudadResidencia">Ciudad de residencia <span class="optional">(opcional)</span></label>
+                    <input id="ciudadResidencia" th:field="*{ciudadResidencia}" type="text" autocomplete="address-level2" placeholder="Ej: Caracas"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('ciudadResidencia')}" th:errors="*{ciudadResidencia}"></div>
+                </div>
+                <div class="field field-full">
+                    <label for="password">Contraseña <span class="req" aria-hidden="true">*</span></label>
+                    <input id="password" th:field="*{password}" type="password" autocomplete="new-password" required maxlength="6" placeholder="Ej: Ab1!"/>
+                    <p class="field-hint">Obligatorio: una mayúscula, un número y un carácter especial. Máximo 6 caracteres.</p>
+                    <div class="error-msg" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                </div>
+                <div class="field field-full">
+                    <label for="confirmarPassword">Confirmar contraseña <span class="req" aria-hidden="true">*</span></label>
+                    <input id="confirmarPassword" th:field="*{confirmarPassword}" type="password" autocomplete="new-password" required maxlength="6"/>
+                    <div class="error-msg" th:if="${#fields.hasErrors('confirmarPassword')}" th:errors="*{confirmarPassword}"></div>
+                </div>
+            </div>
+
+            <button class="btn-submit" type="submit">Registrarse</button>
+        </form>
+
+        <div class="auth-links">
+            <a th:href="@{/login}">Ya tengo cuenta</a>
+            ·
+            <a th:href="@{/}">Inicio</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
